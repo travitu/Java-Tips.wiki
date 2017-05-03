@@ -1,6 +1,16 @@
 # ジェネリクスとは
 クラスやメソッドを定義する際に具体的な型名の代わりとして`T`や`E`などを書いておき、使用する時に具体的な型名を指定する方法です。`Java 1.5`からコレクションの各クラスは、メソッドの引数や戻り値の型が`ジェネリクス`になった。そのため、コレクションと一緒に使われることが多いが、`ジェネリクス`を使ってクラスやメソッドを実装することもできる。
 
+## 型パラメータの命名規則
+`T`や`E`は**型パラメータ**と呼び、大文字１文字で以下のような名前にすることが多い。これは、慣例的に他のクラスや変数名などと区別するためで、実際にはどのような文字でもよい。状況に応じて適切な命名が望ましい。  
+**一般的によく利用される型パラメータの名前**
+* E - Element (used extensively by the Java Collections Framework)
+* K - Key
+* N - Number
+* T - Type
+* V - Value
+* S,U,V etc. - 2nd, 3rd, 4th types
+
 ## ジェネリクスを使ったクラスの実装例
 ```Java
 class Sample<T> {
@@ -32,4 +42,11 @@ public class Example {
     }
 }
 ```
+### 解説
+
+
+### 参考
+* https://docs.oracle.com/javase/tutorial/java/generics/types.html
+* http://so-zou.jp/software/tech/programming/java/generic/
+
 

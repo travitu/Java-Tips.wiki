@@ -47,6 +47,36 @@ public class Example {
 ```
 ### 解説
 
+## 複数のジェネリクスを使う
+```Java
+class Sample<T,X> {
+    T object;
+    X[] array;
+
+    public Sample(T object, X[] array) {
+        this.object = object;
+        this.array = array;
+    }
+}
+```
+```Java
+class Car {
+    public void show() {
+        System.out.println("Carクラス");
+    } 
+}
+```
+```Java
+public class Example {
+    public static void main(String[] args) {
+        Integer[] array = {1, 2, 3, 4, 5};
+        Car car = new Car();
+        Sample<Car, Integer> sample = new Sample<Car, Integer>(car, array);
+    }
+}
+```
+### 解説
+この例では、`T`と`X`の2つのジェネリクスを使ってSampleクラスを作成している。Smapleクラスを使用する時、`T`と`X`には任意の参照型を指定できるので、Exampleクラス内でSampleクラスを`T`をCar型、`X`をInteger型として使用している。
 
 ### 参考
 * https://docs.oracle.com/javase/tutorial/java/generics/types.html

@@ -45,7 +45,8 @@ public class Example {
     }
 }
 ```
-### 解説
+#### 解説
+この例では、Sampleクラス名に`<T>`を付けることで、具体的な型を指定する代わりに`T`を書くことができる。このSampleクラスを書く時は、`クラス名<実際の型>`という書き方にする必要がある。
 
 ## 複数のジェネリクスを使う
 ```Java
@@ -75,10 +76,10 @@ public class Example {
     }
 }
 ```
-### 解説
+#### 解説
 この例では、`T`と`X`の2つのジェネリクスを使ってSampleクラスを作成している。Smapleクラスを使用する時、`T`と`X`には任意の参照型を指定できるので、Exampleクラス内でSampleクラスを`T`をCar型、`X`をInteger型として使用している。
 
-### 参考
+## 参考
 * https://docs.oracle.com/javase/tutorial/java/generics/types.html
 * http://so-zou.jp/software/tech/programming/java/generic/
 

@@ -11,6 +11,9 @@
 * V - Value
 * S,U,V etc. - 2nd, 3rd, 4th types
 
+## 特徴
+ジェネリクスが使えるのは参照型のみで、`int`や`double`などのプリミティブ型には使えないため、`int`や`double`が必要場合は`Integer`や`Double`などのラッパークラスを使う必要がる。
+
 ## ジェネリクスを使ったクラスの実装例
 ```Java
 class Sample<T> {

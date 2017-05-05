@@ -32,7 +32,7 @@ class Sample<T> {
 class Car {
     public void show() {
         System.out.println("Carクラス");
-    } 
+    }
 }
 ```
 ```Java
@@ -64,7 +64,7 @@ class Sample<T,X> {
 class Car {
     public void show() {
         System.out.println("Carクラス");
-    } 
+    }
 }
 ```
 ```Java
@@ -79,8 +79,66 @@ public class Example {
 #### 解説
 この例では、`T`と`X`の2つのジェネリクスを使ってSampleクラスを作成している。Smapleクラスを使用する時、`T`と`X`には任意の参照型を指定できるので、Exampleクラス内でSampleクラスを`T`をCar型、`X`をInteger型として使用している。
 
+## 使用できる型の範囲を指定する
+`extends`を使ってジェネリクスとして使用できる型を制限できる。
+```Java
+class Sample<T extends RedCar> {  // Carかそのサブクラス以下を指定
+    void show(T t) {
+        System.out.println(t.getName());
+    }
+}
+```
+```Java
+class Car {
+    public String getName() {
+        return "Carクラス";
+    }
+}
+class RedCar extends Car {
+    public String getName() {
+        return "RedCarクラス";
+    }
+}
+class FireEngine extends RedCar {
+    public String getName() {
+        return "FireEngineクラス";
+    }
+}
+
+public class UserExample {
+    public static void main(String[] args) {
+        FireEngine fireEngine = new FireEngine();
+        Sample<FireEngine> f = new Sample<FireEngine>(); // FireEngine型として使う
+        f.show(fireEngine);
+    }
+}
+```
+#### 解説
+ジェネリクス宣言に「extends<型>」を付けると対象となる型を指定した型かそのサブクラスに制限できる。例では、RedCar型かそのサブクラス以下を指定することになり、Car型を指定してオブジェクトを作成することはできない。
+```Java
+Sample<Car> car = new Sample<Car>();  // コンパイルエラー
+```
+
+# ジェネリクスのメソッド
+クラス全体ではなく、メソッド単体でジェネリクスを使うこもできる。
+```Java
+class Sample {
+    public <T> void show(T object) {
+        System.out.println(object.toString());
+    }
+}
+public class UserExample {
+    public static void main(String[] args) {
+        Sample s = new Sample();
+        s.show(123);  // 123はInteger型に変換したものが渡される
+        s.show("abc"); // String型
+        s.show(new Double(1.23)); // Double型
+    }
+}
+```
+#### 解説
+メソッドでジェネリクスを使う場合は、ジェネリクスの宣言を戻り値型の直前に書かなければならない。この例では、voidの前に書いた`<T>`が、このメソッドでジェネリクスを使うという宣言となる。また、`<String>`などの指定が不要なのは、自動ボックス化によって引数の型に変換したものが渡されている。
+
 ## 参考
 * https://docs.oracle.com/javase/tutorial/java/generics/types.html
 * http://so-zou.jp/software/tech/programming/java/generic/
-
-

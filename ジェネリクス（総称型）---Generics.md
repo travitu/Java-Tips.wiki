@@ -119,7 +119,7 @@ public class UserExample {
 Sample<Car> car = new Sample<Car>();  // コンパイルエラー
 ```
 
-# ジェネリクスのメソッド
+## ジェネリクスのメソッド
 クラス全体ではなく、メソッド単体でジェネリクスを使うこもできる。
 ```Java
 class Sample {

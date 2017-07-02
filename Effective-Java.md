@@ -5,12 +5,12 @@
 ### 項目４　privateのコンストラクタでインスタンス化不可能を強制する
 クラスが1つの明示的なprivateのコンストラクタを含むことにより、インスタンス化できないようにできる。
 ```Java
-// インスタンス化できないユーティリティクラス
-public class UtilityClass {
-    // インスタンス化できないようにするためにデフォルトコンストラクタを抑制する
-    private UtilityClass() {
+public class MyUtilityClass {
+    // privateのコンストラクタでインスタンス化を防ぐ
+    private MyUtilityClass() {
         throw new AssertionError();
     }
+    ...
 }
 ```
 この方法でどのような状況でもクラスが決してインスタンス化されないことを保証している。また、このイデオムは、このクラスのサブクラスを作ることも防ぐ。
@@ -24,11 +24,11 @@ public class UtilityClass {
 実行されるごとに新しいStringインスタンスを生成する例。引数の`"sample"`は、それ自身がStringインスタンスである。  
 改善前
 ```Java
-String s = new String("sample");
+String str = new String("sample");
 ```
 改善後
 ```Java
-String s = "sample";
+String str = "sample";
 ```
 
 #### Booleanの例

@@ -33,3 +33,14 @@ String str = "sample";
 
 #### Booleanの例
 ほとんどの場合で、コンストラクタ`Booelan(String)`より、staticファクトリーメソッドである`Boolean.valuof(String)`を利用した方が不必要なオブジェクトを生成しないので良い。
+
+#### 自動ボクシングの例
+変数hogeがプリミティブ型のlong型ではなくLongクラスで宣言されているため、hogeにiを加算するたびに、long型からLongクラスへの自動ボクシングによってインスタンスが生成されるため、処理速度が遅くなる。
+```Java
+public static void main(String[] args) {
+    Long hoge = 0L;
+    for (long i = 0; i <= Integer.MAX_VALUE; i++) {
+        hoge += i;
+    }
+}
+```

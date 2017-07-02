@@ -30,6 +30,7 @@ String str = new String("sample");
 ```Java
 String str = "sample";
 ```
+この方法は、同じJVMで動作して、同じ文字列リテラルを持っている他のコードがそのオブジェクトを再利用することが保証されている。
 
 #### Booleanの例
 ほとんどの場合で、コンストラクタ`Booelan(String)`より、staticファクトリーメソッドである`Boolean.valuof(String)`を利用した方が不必要なオブジェクトを生成しないので良い。

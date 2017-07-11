@@ -62,3 +62,41 @@ CやC++などは手動でメモリ管理を行う言語である。Javaのよう
 `WeakHashMap`のキーとしてリスナーやコールバックを利用するオブジェクトの参照を保持する方法などがよい。
 
 ### 項目７　ファイナライザを避ける
+#### finalize()メソッド
+`java.lang.Object`のObjectクラスのメソッド
+
+オブジェクトがどこからも参照されなくなり、GCによって破棄されるときに呼ばれるメソッド。
+Objectクラスのサブクラスでオーバーライドして利用できる。
+デフォルト（Objectクラス内）では何も実装されていない。
+アプリケーションが終了する際にはGCは呼ばれないらしいので、`finalize()`は必ず呼ばれるとは限らない。
+
+参考  
+https://docs.oracle.com/javase/jp/1.5.0/api/java/lang/Object.html#finalize()
+http://www.atmarkit.co.jp/ait/articles/0712/27/news081_3.html
+http://www.ne.jp/asahi/hishidama/home/tech/java/object.html#finalize
+
+#### ファイナライザを使わない方がよい理由や注意点
+* 言語仕様として、即座に実行される保証もなく、実行されること自体も保証されていない。
+* JVMによってファイナライザが実行される際の即時性は異なる。
+* C++のデストラクタと同じに考えてはいけない。
+* オープンされているファイルをクローズするような時間的制約がある処理をファイナライザで行うべきではない。
+* 重要な永続性のある状態を更新する手段としてファイナライザに頼ってはいけない。
+
+#### ファイナライザの代わりに何をすべきか
+* 終了を保証するために、一般的には`try-finally`構文を利用する
+##### 例
+```Java
+Hoge hoge = new Hoge();
+try {
+   // hogeで行うべき処理
+} finally {
+   hoge.terminate();  // 明示的終了メソッド
+}
+```
+##### 明示的終了メソッドの例
+* InputStream, OutputStream
+* java.sql.Connectionのcloseメソッド
+* java.util.Timerに対するcancelメソッド
+
+
+

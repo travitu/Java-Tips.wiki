@@ -2,6 +2,65 @@
 
 ## 第２章　オブジェクトの生成と消滅
 
+### 項目３ privateのコンストラクタかenum型でシングルトン特性を強制する
+
+#### シングルトンを実装するための3つ方法
+
+1. public final のフィールドでインスタンスを管理する
+```Java
+public class MySingleTon {
+    public static final MySingleTon INSTANCE = new MySingleTon();
+    private MySingleTon() {
+        ...
+    }
+    public void someThine() {
+        ...
+    }
+}
+```
+finalなフィールドは常に同じオブジェクト参照を保持する。
+注意点として、`AccessibleObject.setAccessible`メソッドでリフレクションによってprivateのコンストラクタを呼び出すことができる。
+これを防ぐには、２つ目のインスタンスが生成されようとしたときに、コンストラクタを修正して例外をスローさせる。
+
+2. static ファクトリーメソッドでインスタンスを提供する
+```Java
+public class MySingleTon {
+    private static final MySingleTon INSTANCE = new MySingleTon();
+    private MySingleTon() {
+        ...
+    }
+    public static MySingleTon getInstance() {
+        return INSTANCE;
+    }
+    public void someThing() {
+        ...
+    }
+}
+```
+3. 単一要素のenum型を利用する
+```Java
+public enum MySingleTon {
+    INSTANCE;
+    public void someThing() {
+        ...
+    }
+}
+```
+機能的には`public final`のフィールドの方法と同じだが、enum型の方法が現在では最善な方法である。
+何もしなくてもシリアライズの機構となっている、巧妙やシリアライズやリフレクションの攻撃も阻止できる。
+
+#### 1と2のシングルトンのクラスをシリアライズ可能にする方法
+* クラス宣言に`implements Serializable`を追加する
+* すべてのインスタンスフィールドを`transient`にする
+* 下記の`readResolve`メソッドを提供する
+```Java
+private Object readResolve() throws ObjectStreamException {
+    return INSTANCE;
+}
+```
+
+
+
 ### 項目４　privateのコンストラクタでインスタンス化不可能を強制する
 クラスが1つの明示的なprivateのコンストラクタを含むことにより、インスタンス化できないようにできる。
 ```Java
